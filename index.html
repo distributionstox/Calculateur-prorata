@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur Prorata Pneu Stox</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculatrice {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            width: 340px; /* J'ai légèrement augmenté la largeur pour mieux accueillir le logo */
+            text-align: center;
+            border-top: 5px solid #79C33D; 
+        }
+        .logo {
+            margin-bottom: 25px;
+        }
+        .logo img {
+            max-width: 250px; /* CHANGEMENT ICI : Taille du logo ajustée */
+            height: auto; 
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            color: #333;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .unit-label {
+            position: absolute;
+            right: 10px;
+            top: 12px;
+            color: #999;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #79C33D; 
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #65a834; 
+        }
+        .resultat {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            display: none;
+        }
+        .ligne-resultat {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .ligne-resultat:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .label-res {
+            font-size: 14px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .valeur-res {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .charge-client {
+            color: #d35400; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculatrice">
+        <div class="logo">
+            <img src="stox_logo.png" alt="Logo Stox Distribution">
+        </div>
+        <h2>Calculateur d'Usure & Prorata</h2>
+        
+        <div class="input-group">
+            <label>Profondeur Actuelle</label>
+            <div class="input-wrapper">
+                <input type="number" id="actuel" placeholder="ex: 6">
+                <span class="unit-label">/32"</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Profondeur Neuve</label>
+            <div class="input-wrapper">
+                <input type="number" id="neuf" placeholder="ex: 10">
+                <span class="unit-label">/32"</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Prix Détail (Comptoir)</label>
+            <div class="input-wrapper">
+                <input type="number" id="prix" placeholder="ex: 150.00">
+                <span class="unit-label">$</span>
+            </div>
+        </div>
+
+        <button onclick="calculer()">Calculer</button>
+
+        <div class="resultat" id="boiteResultat">
+            <div class="ligne-resultat">
+                <div class="label-res">Pourcentage d'usure</div>
+                <div class="valeur-res" id="resPourcentage">0%</div>
+            </div>
+            <div class="ligne-resultat">
+                <div class="label-res">Charge du client</div>
+                <div class="valeur-res charge-client" id="resPrix">0.00 $</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculer() {
+            let actuel = parseFloat(document.getElementById('actuel').value);
+            let neuf = parseFloat(document.getElementById('neuf').value);
+            let prix = parseFloat(document.getElementById('prix').value);
+
+            if (isNaN(neuf) || isNaN(actuel) || isNaN(prix)) {
+                alert("Merci de remplir toutes les cases !");
+                return;
+            }
+
+            const limiteSecurite = 2; 
+            
+            let gommeUtilisable = neuf - limiteSecurite;
+            let gommePerdue = neuf - actuel;
+
+            let pourcentage = (gommePerdue / gommeUtilisable) * 100;
+
+            if (pourcentage > 100) pourcentage = 100;
+            if (pourcentage < 0) pourcentage = 0; 
+
+            let chargeClient = prix * (pourcentage / 100);
+
+            document.getElementById('boiteResultat').style.display = 'block';
+            
+            document.getElementById('resPourcentage').innerText = Math.round(pourcentage) + " %";
+            
+            document.getElementById('resPrix').innerText = chargeClient.toFixed(2) + " $";
+        }
+    </script>
+
+</body>
+</html>
