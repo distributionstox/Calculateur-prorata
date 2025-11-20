@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculateur Prorata Pneu Stox</title>
+    <title>Calculateur Prorata Pneu / Tire Proration Calculator</title>
     <style>
+        /* Styles Généraux et Mise en Page */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #eef2f3;
@@ -13,85 +14,67 @@
             align-items: center;
             height: 100vh;
             margin: 0;
+            padding: 10px; 
+            box-sizing: border-box;
+            overflow-y: auto; 
         }
+        .main-container {
+            display: flex;
+            gap: 15px; 
+            align-items: flex-start; 
+            max-width: 700px; 
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Styles de la Calculatrice */
         .calculatrice {
             background-color: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            width: 340px; /* J'ai légèrement augmenté la largeur pour mieux accueillir le logo */
+            padding: 15px; 
+            border-radius: 10px; 
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            width: 270px; 
+            min-width: 270px; 
             text-align: center;
-            border-top: 5px solid #79C33D; 
+            border-top: 4px solid #79C33D; 
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
         }
-        .logo {
-            margin-bottom: 25px;
-        }
-        .logo img {
-            max-width: 250px; /* CHANGEMENT ICI : Taille du logo ajustée */
-            height: auto; 
-        }
-        h2 {
-            color: #2c3e50;
-            margin-bottom: 25px;
-            font-size: 22px;
-        }
-        .input-group {
-            margin-bottom: 15px;
-            text-align: left;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: 600;
-            font-size: 0.9em;
-        }
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-size: 16px;
-            color: #333;
-        }
-        .input-wrapper {
-            position: relative;
-        }
-        .unit-label {
-            position: absolute;
-            right: 10px;
-            top: 12px;
-            color: #999;
-        }
+        .logo { margin-bottom: 15px; }
+        .logo img { max-width: 180px; height: auto; }
+        h2 { color: #2c3e50; margin-bottom: 15px; font-size: 18px; }
+        .input-group { margin-bottom: 10px; text-align: left; }
+        label { display: block; margin-bottom: 3px; color: #555; font-weight: 600; font-size: 0.8em; }
+        input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 14px; color: #333; }
+        .input-wrapper { position: relative; }
+        .unit-label { position: absolute; right: 8px; top: 8px; color: #999; font-size: 0.8em; }
 
         button {
             width: 100%;
-            padding: 14px;
-            background-color: #79C33D; 
+            padding: 10px; 
+            background-color: #79C33D;
             color: white;
             border: none;
-            border-radius: 6px;
-            font-size: 18px;
+            border-radius: 4px;
+            font-size: 16px;
             cursor: pointer;
-            margin-top: 15px;
+            margin-top: 5px; 
             transition: background 0.3s;
         }
-        button:hover {
-            background-color: #65a834; 
-        }
+        button:hover { background-color: #65a834; }
+        
         .resultat {
-            margin-top: 25px;
-            padding: 20px;
+            margin-top: 15px; 
+            padding: 10px; 
             background-color: #f8f9fa;
             border: 1px solid #ddd;
-            border-radius: 8px;
-            display: none;
+            border-radius: 6px;
         }
         .ligne-resultat {
-            margin-bottom: 15px;
+            margin-bottom: 10px; 
             border-bottom: 1px solid #ddd;
-            padding-bottom: 10px;
+            padding-bottom: 5px; 
         }
         .ligne-resultat:last-child {
             border-bottom: none;
@@ -99,75 +82,309 @@
             padding-bottom: 0;
         }
         .label-res {
-            font-size: 14px;
+            font-size: 12px; 
             color: #777;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
         .valeur-res {
-            font-size: 28px;
+            font-size: 22px; 
             font-weight: bold;
             color: #2c3e50;
         }
         .charge-client {
-            color: #d35400; 
+            color: #d35400;
+        }
+
+        /* Styles pour la section Légende/Garantie */
+        .legende-garantie {
+            padding: 15px; 
+            text-align: left;
+            border: 1px dashed #79C33D;
+            border-radius: 10px;
+            background-color: #f7fff5;
+            font-size: 0.8em; 
+            line-height: 1.3;
+            max-width: 400px; 
+            width: 100%;
+            flex-grow: 1;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; 
+        }
+        .legende-garantie .nokian-logo { text-align: center; margin-bottom: 10px; }
+        .legende-garantie .nokian-logo img { max-width: 110px; height: auto; }
+        
+        .legende-garantie h3 {
+            /* Titre Garantie */
+            text-align: center; 
+            margin-bottom: 10px; 
+            font-size: 1.1em;
+        }
+        .legende-garantie ul { list-style-type: none; padding-left: 0; margin-bottom: 0; padding-top: 5px; padding-bottom: 5px; }
+        .legende-garantie li { margin-bottom: 8px; position: relative; padding-left: 18px; }
+        .legende-garantie li::before {
+            content: '•'; 
+            color: #79C33D;
+            font-size: 1.1em;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: bold;
+        }
+        .legende-garantie li:last-child { margin-bottom: 0; }
+
+        /* Liste des modèles */
+        .legende-garantie ul.model-list {
+            list-style-type: none; 
+            padding-left: 0px; 
+            margin-top: 5px; 
+            font-size: 1em; 
+            line-height: 1.3;
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 4px 6px; 
+            margin-bottom: 5px; 
+        }
+        .legende-garantie ul.model-list li {
+            padding-left: 0; 
+            margin-bottom: 0;
+            display: inline-block; 
+            font-weight: normal;
+        }
+        .legende-garantie ul.model-list li::before { content: none; }
+        .legende-garantie ul.model-list li:not(:last-child)::after {
+            content: " | "; 
+            color: #777;
+            font-weight: normal;
+        }
+
+        /* Section Exclusions */
+        .legende-garantie .exclusions {
+            margin-top: 10px; 
+            padding-top: 8px;
+            border-top: 1px dashed #ddd;
+            flex-grow: 0; 
+        }
+        .legende-garantie .exclusions h4 {
+            /* Titre Exclusions (Même taille que H3) */
+            text-align: center; 
+            font-size: 1.1em; /* C'EST LA NOUVELLE VALEUR */
+            
+            color: #c0392b; 
+            font-weight: bold; 
+            margin-bottom: 8px;
+        }
+        
+        /* Sélecteur de langue */
+        .language-selector {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        .language-selector button {
+            width: auto;
+            padding: 5px 10px;
+            margin: 0 5px;
+            background-color: #34495e;
+            font-size: 14px;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .language-selector button.active {
+            opacity: 1;
+            font-weight: bold;
+            background-color: #2c3e50;
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 800px) {
+            .main-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .calculatrice, .legende-garantie {
+                max-width: 90%; 
+                min-width: 300px;
+            }
+            body { padding: 50px 0 10px; } /* Ajout d'espace pour le sélecteur de langue */
+            .language-selector { top: 10px; right: 50%; transform: translateX(50%); }
         }
     </style>
 </head>
 <body>
 
-    <div class="calculatrice">
-        <div class="logo">
-            <img src="stox_logo.png" alt="Logo Stox Distribution">
+    <div class="language-selector">
+        <button id="btn-fr" onclick="setLang('fr')" class="active">FR</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+
+    <div class="main-container">
+        <div class="calculatrice">
+            <div class="logo">
+                <img src="stox_logo.png" alt="Stox Distribution Logo">
+            </div>
+            <h2 id="calc-title">Calculateur d'Usure & Prorata</h2>
+            
+            <div class="input-group">
+                <label id="label-actuel">Profondeur Actuelle</label>
+                <div class="input-wrapper">
+                    <input type="number" id="actuel" placeholder="ex: 6">
+                    <span class="unit-label">/32"</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label id="label-neuf">Profondeur Neuve</label>
+                <div class="input-wrapper">
+                    <input type="number" id="neuf" placeholder="ex: 10">
+                    <span class="unit-label">/32"</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label id="label-prix">Prix Détail (Comptoir)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="prix" placeholder="ex: 150.00">
+                    <span class="unit-label">$</span>
+                </div>
+            </div>
+
+            <button onclick="calculer()" id="btn-calculer">Calculer</button>
+
+            <div class="resultat" id="boiteResultat">
+                <div class="ligne-resultat">
+                    <div class="label-res" id="res-label-pourcentage">Pourcentage d'usure</div>
+                    <div class="valeur-res" id="resPourcentage">0 %</div>
+                </div>
+                <div class="ligne-resultat">
+                    <div class="label-res" id="res-label-charge">Charge du client</div>
+                    <div class="valeur-res charge-client" id="resPrix">0.00 $</div>
+                </div>
+            </div>
         </div>
-        <h2>Calculateur d'Usure & Prorata</h2>
         
-        <div class="input-group">
-            <label>Profondeur Actuelle</label>
-            <div class="input-wrapper">
-                <input type="number" id="actuel" placeholder="ex: 6">
-                <span class="unit-label">/32"</span>
+        <div class="legende-garantie">
+            <div>
+                <div class="nokian-logo">
+                    <img src="nokian_logo.png" alt="Nokian Tyres Logo">
+                </div>
+                <h3 id="garantie-title">Garantie Hasard de route Nokian</h3>
+                <ul id="garantie-list">
+                    </ul>
             </div>
-        </div>
 
-        <div class="input-group">
-            <label>Profondeur Neuve</label>
-            <div class="input-wrapper">
-                <input type="number" id="neuf" placeholder="ex: 10">
-                <span class="unit-label">/32"</span>
-            </div>
-        </div>
-
-        <div class="input-group">
-            <label>Prix Détail (Comptoir)</label>
-            <div class="input-wrapper">
-                <input type="number" id="prix" placeholder="ex: 150.00">
-                <span class="unit-label">$</span>
-            </div>
-        </div>
-
-        <button onclick="calculer()">Calculer</button>
-
-        <div class="resultat" id="boiteResultat">
-            <div class="ligne-resultat">
-                <div class="label-res">Pourcentage d'usure</div>
-                <div class="valeur-res" id="resPourcentage">0%</div>
-            </div>
-            <div class="ligne-resultat">
-                <div class="label-res">Charge du client</div>
-                <div class="valeur-res charge-client" id="resPrix">0.00 $</div>
+            <div class="exclusions">
+                <h4 id="exclusions-title">Exclusions et Réparations</h4>
+                <ul id="exclusions-list">
+                    </ul>
             </div>
         </div>
     </div>
 
     <script>
+        // Définition des textes pour les deux langues (Français et Anglais)
+        const TEXTES = {
+            fr: {
+                // Calculatrice
+                calcTitle: "Calculateur d'Usure & Prorata",
+                labelActuel: "Profondeur Actuelle",
+                labelNeuf: "Profondeur Neuve",
+                labelPrix: "Prix Détail (Comptoir)",
+                btnCalculer: "Calculer",
+                resPourcentage: "Pourcentage d'usure",
+                resCharge: "Charge du client",
+                alertRemplir: "Merci de remplir toutes les cases !",
+                
+                // Garantie
+                garantieTitle: "Garantie Hasard de route Nokian",
+                listGarantie: [
+                    "Première année: <strong>frais de base 20$</strong> et sans frais de prorata jusqu'à <strong>25% d'usure</strong>",
+                    "Couverture jusqu'à <strong>40% d'usure ou 5ans</strong> selon la première éventualité. <strong>Frais de base de 20$ et charge de prorata.</strong>",
+                    "Sans frais la première année jusqu'à <strong>40% d'usure</strong> pour les modèles contenant la technologie des fibres d'aramide : <ul class='model-list'><li><strong>Surpass AS01</strong></li><li><strong>Remedy WRG5</strong></li><li><strong>One</strong></li><li><strong>One HT</strong></li><li><strong>Hakkapeliitta R5 SUV</strong></li><li><strong>Hakkapeliitta 10 SUV</strong></li><li><strong>Hakkapeliitta LT3</strong></li><li><strong>Outpost nAT</strong></li><li><strong>Outpost APT</strong></li><li><strong>WR C3</strong></li><li><strong>Hakkapeliitta CR4</strong></li><li><strong>Hakkapelitta C4</strong></li></ul>"
+                ],
+                // Exclusions
+                exclusionsTitle: "Exclusions et Réparations",
+                listExclusions: [
+                    "Si le pneu est réparable, la réparation est <strong>aux frais du consommateur</strong>.",
+                    "La garantie n'est <strong>pas valide</strong> si le consommateur est une compagnie."
+                ]
+            },
+            en: {
+                // Calculator
+                calcTitle: "Treadwear & Proration Calculator",
+                labelActuel: "Current Tread Depth",
+                labelNeuf: "New Tread Depth",
+                labelPrix: "Retail Price (Counter)",
+                btnCalculer: "Calculate",
+                resPourcentage: "Wear Percentage",
+                resCharge: "Customer Charge",
+                alertRemplir: "Please fill in all fields!",
+                
+                // Warranty
+                garantieTitle: "Nokian Road Hazard Warranty",
+                listGarantie: [
+                    "First year: <strong>$20 basic fee</strong> and no proration charge up to <strong>25% wear</strong>",
+                    "Coverage up to <strong>40% wear or 5 years</strong>, whichever comes first. <strong>$20 basic fee and proration charge applies.</strong>",
+                    "Free replacement during the first year up to <strong>40% wear</strong> for models with Aramid Fiber Technology: <ul class='model-list'><li><strong>Surpass AS01</strong></li><li><strong>Remedy WRG5</strong></li><li><strong>One</strong></li><li><strong>One HT</strong></li><li><strong>Hakkapeliitta R5 SUV</strong></li><li><strong>Hakkapeliitta 10 SUV</strong></li><li><strong>Hakkapeliitta LT3</strong></li><li><strong>Outpost nAT</strong></li><li><strong>Outpost APT</strong></li><li><strong>WR C3</strong></li><li><strong>Hakkapeliitta CR4</strong></li><li><strong>Hakkapelitta C4</strong></li></ul>"
+                ],
+                // Exclusions
+                exclusionsTitle: "Exclusions and Repairs",
+                listExclusions: [
+                    "If the tire is repairable, the repair is <strong>at the consumer's expense</strong>.",
+                    "The warranty is <strong>not valid</strong> if the consumer is a company."
+                ]
+            }
+        };
+
+        let langue = 'fr'; // Langue par défaut
+        
+        // Fonction pour mettre à jour l'interface
+        function updateUI() {
+            const t = TEXTES[langue];
+
+            // Calculatrice
+            document.getElementById('calc-title').innerText = t.calcTitle;
+            document.getElementById('label-actuel').innerText = t.labelActuel;
+            document.getElementById('label-neuf').innerText = t.labelNeuf;
+            document.getElementById('label-prix').innerText = t.labelPrix;
+            document.getElementById('btn-calculer').innerText = t.btnCalculer;
+            document.getElementById('res-label-pourcentage').innerText = t.resPourcentage;
+            document.getElementById('res-label-charge').innerText = t.resCharge;
+
+            // Garantie
+            document.getElementById('garantie-title').innerText = t.garantieTitle;
+            const garantieList = document.getElementById('garantie-list');
+            garantieList.innerHTML = t.listGarantie.map(item => `<li>${item}</li>`).join('');
+
+            // Exclusions
+            document.getElementById('exclusions-title').innerText = t.exclusionsTitle;
+            const exclusionsList = document.getElementById('exclusions-list');
+            exclusionsList.innerHTML = t.listExclusions.map(item => `<li>${item}</li>`).join('');
+            
+            // Mise à jour de l'état des boutons de langue
+            document.getElementById('btn-fr').classList.remove('active');
+            document.getElementById('btn-en').classList.remove('active');
+            document.getElementById(`btn-${langue}`).classList.add('active');
+            document.documentElement.lang = langue; // Met à jour l'attribut lang de la page
+        }
+
+        // Fonction pour changer la langue
+        function setLang(newLang) {
+            langue = newLang;
+            updateUI();
+        }
+
+        // Fonction du calculateur (inchangée, utilise maintenant l'alerte bilingue)
         function calculer() {
             let actuel = parseFloat(document.getElementById('actuel').value);
             let neuf = parseFloat(document.getElementById('neuf').value);
             let prix = parseFloat(document.getElementById('prix').value);
 
             if (isNaN(neuf) || isNaN(actuel) || isNaN(prix)) {
-                alert("Merci de remplir toutes les cases !");
+                alert(TEXTES[langue].alertRemplir);
                 return;
             }
 
@@ -183,12 +400,15 @@
 
             let chargeClient = prix * (pourcentage / 100);
 
-            document.getElementById('boiteResultat').style.display = 'block';
-            
             document.getElementById('resPourcentage').innerText = Math.round(pourcentage) + " %";
             
             document.getElementById('resPrix').innerText = chargeClient.toFixed(2) + " $";
         }
+        
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+        });
     </script>
 
 </body>
